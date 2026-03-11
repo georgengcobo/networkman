@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Customers Debug Test</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <h1>Customers Page Debug Test</h1>
+    <div id="status">Loading...</div>
+    <div id="output"></div>
+    
+    <script src="js/utils.js"></script>
+    <script>
+        async function testAPI() {
+            try {
+                console.log('Starting test...');
+                const response = await apiCall('customers');
+                console.log('API Response:', response);
+                
+                const output = document.getElementById('output');
+                output.innerHTML = '<pre>' + JSON.stringify(response, null, 2) + '</pre>';
+                
+                const customers = Array.isArray(response) ? response : response.customers || [];
+                
+                console.log('Customers array:', customers);
+                console.log('Customer count:', customers.length);
+                
+                document.getElementById('status').innerHTML = 'Success! Found ' + customers.length + ' customers';
+            } catch (error) {
+                console.error('Error:', error);
+                document.getElementById('status').innerHTML = 'Error: ' + error.message;
+            }
+        }
+        
+        // Test the API
+        testAPI();
+    </script>
+</body>
+</html>
